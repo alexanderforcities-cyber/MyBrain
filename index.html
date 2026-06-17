@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Migraine Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="landing" class="landing">
+  <div id="starfield" class="starfield"></div>
+  <div class="landing-glow"></div>
+  <div id="brain-stage" class="brain-stage">
+    <canvas id="brain-canvas" class="brain-canvas"></canvas>
+    <div id="brain-ripples" class="brain-ripples"></div>
+  </div>
+
+  <h1 class="landing-title">MyBrain</h1>
+  <p class="landing-sub-1">Migraine Tracker</p>
+  <p class="landing-sub-2">A quiet place to understand your pain</p>
+
+  <div class="landing-actions">
+    <button id="landing-log" class="landing-btn primary-btn">+ Log New Episode</button>
+    <button id="landing-history" class="landing-btn">Episode History</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app" id="app-view">
+  <header class="topbar">
+    <h1 id="home-link">🧠 MyBrain | Migraine Tracker</h1>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="log">Log Episode</button>
+      <button class="tab-btn" data-tab="history">History</button>
+      <button class="tab-btn" data-tab="insights">Insights</button>
+      <button class="tab-btn" data-tab="report">Report</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- LOG EPISODE -->
+    <section id="tab-log" class="tab-panel active">
+      <h2 id="log-heading" class="editable-heading" contenteditable="true" spellcheck="false">New Episode</h2>
+
+      <form id="episode-form">
+        <div class="bubble">
+          <h3 class="bubble-title">Start &amp; end of episode</h3>
+          <div class="grid2">
+            <label>Start
+              <input type="datetime-local" id="f-start" required>
+            </label>
+            <label>End (optional)
+              <input type="datetime-local" id="f-end">
+            </label>
+          </div>
+        </div>
+
+        <div class="bubble">
+          <h3 class="bubble-title">Pain level</h3>
+          <label>Level: <span id="pain-value">5</span>/10
+            <input type="range" id="f-pain" min="1" max="10" value="5">
+          </label>
+        </div>
+
+        <div class="bubble">
+          <h3 class="bubble-title">Head location</h3>
+          <label>
+            <select id="f-location">
+              <option value="">—</option>
+              <option>Left side</option>
+              <option>Right side</option>
+              <option>Both sides</option>
+              <option>Front / forehead</option>
+              <option>Back of head</option>
+              <option>Behind eye(s)</option>
+              <option>Whole head</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="bubble">
+          <h3 class="bubble-title">Symptoms</h3>
+          <div id="symptom-chips" class="chip-group"></div>
+          <input type="text" id="symptom-other-text" class="other-input hidden" placeholder="Describe the other symptom...">
+        </div>
+
+        <div class="bubble">
+          <h3 class="bubble-title">Possible triggers</h3>
+          <div id="trigger-chips" class="chip-group"></div>
+          <input type="text" id="trigger-other-text" class="other-input hidden" placeholder="Describe the other trigger...">
+        </div>
+
+        <div class="bubble">
+          <h3 class="bubble-title">Medication taken</h3>
+          <div class="grid3">
+            <input type="text" id="f-med-name" placeholder="Medication name">
+            <input type="text" id="f-med-dose" placeholder="Dose (e.g. 400mg)">
+            <select id="f-med-effect">
+              <option value="">Effectiveness</option>
+              <option>Fully relieved</option>
+              <option>Partially relieved</option>
+              <option>No effect</option>
+              <option>Made it worse</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bubble">
+          <h3 class="bubble-title">Notes</h3>
+          <label>
+            <textarea id="f-notes" rows="3" placeholder="Anything else worth noting..."></textarea>
+          </label>
+        </div>
+
+        <button type="submit" class="primary">Save Episode</button>
+      </form>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="tab-history" class="tab-panel">
+      <div class="card">
+        <h2>Episode History</h2>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section id="tab-insights" class="tab-panel">
+      <div class="card">
+        <div class="insights-header">
+          <h2>Insights</h2>
+          <div class="chart-toggle" role="group" aria-label="Chart type">
+            <button type="button" class="chart-toggle-btn active" data-chart-type="bar">Bar</button>
+            <button type="button" class="chart-toggle-btn" data-chart-type="line">Line</button>
+          </div>
+        </div>
+        <div id="stats-grid" class="stats-grid"></div>
+      </div>
+      <div class="card">
+        <h3>Episodes per month</h3>
+        <div id="month-chart" class="chart-area"></div>
+      </div>
+      <div class="card">
+        <h3>Top triggers</h3>
+        <div id="trigger-chart" class="chart-area"></div>
+      </div>
+      <div class="card">
+        <h3>Top symptoms</h3>
+        <div id="symptom-chart" class="chart-area"></div>
+      </div>
+    </section>
+
+    <!-- REPORT -->
+    <section id="tab-report" class="tab-panel">
+      <div class="card">
+        <h2>Doctor Report</h2>
+        <p>Select a date range and export a clean summary to share with your healthcare provider.</p>
+        <div class="grid2">
+          <label>From
+            <input type="date" id="r-from">
+          </label>
+          <label>To
+            <input type="date" id="r-to">
+          </label>
+        </div>
+        <div class="report-actions">
+          <button id="r-print" class="primary">Print / Save as PDF</button>
+          <button id="r-csv">Export CSV</button>
+        </div>
+        <div id="report-preview"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
